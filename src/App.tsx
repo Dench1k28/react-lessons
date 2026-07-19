@@ -1,21 +1,28 @@
 
 import './App.css'
-/*import MyComponent from "./components/MyComponent.tsx";*/
+const coursesTitleArray: string []  =[
+  'Javascript Complex',
+  'Java Complex',
+  'Python Complex',
+  'QA Complex',
+  'Fullstack',
+  'Frontend',
+];
 
-function App() {
+
+const App = () => {
 
 
-  return /*(
-    <>
-      <MyComponent text={'Hello1'} />
-      <MyComponent text={'Hello2'} />
-      <MyComponent text={'Hello3'} />
-
-      {MyComponent({text:'hello 2'})}
-</>
-
-  );*/
+  return (
+      <>
+        <ul>{
+            coursesTitleArray.map((value, index) => <li key={index}>{value}</li>)
+        }
+            </ul>
+      </>
+  );
 }
 
 
 export default App
+
