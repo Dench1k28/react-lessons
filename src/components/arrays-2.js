@@ -1,3 +1,7 @@
+export function coursesAndDurationArray() {
+
+}
+
 let coursesTitleArray = [
     'JavaScript Complex',
     'Java Complex',
@@ -6,7 +10,7 @@ let coursesTitleArray = [
     'Fullstack',
     'Frontend'
 ];
-c
+
 let coursesArray = [
     {
         title: 'JavaScript Complex',
