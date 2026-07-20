@@ -1,5 +1,5 @@
 import './CoursesComponent.css'
-import {coursesAndDurationArray} from "../arrays-2.js";
+import {coursesAndDurationArray} from "srs/components/arrays-2.js";
 import type {CourseModel} from "../../models/CourseModel.ts";
 import{CourseComponent} from "../course-component/CourseComponents.tsx";
 
