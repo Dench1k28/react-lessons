@@ -1,4 +1,6 @@
-export const simpsons = [
+import type {ICharacter} from "../models/ICharacter.ts";
+
+export const simpsons: ICharacter[] = [
     {
         name: 'Bart',
         surname: 'Simpson',
