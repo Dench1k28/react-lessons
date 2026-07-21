@@ -11,7 +11,7 @@ let coursesTitleArray = [
     'Frontend'
 ];
 
-let coursesArray = [
+const coursesArray = [
     {
         title: 'JavaScript Complex',
         monthDuration: 5,
@@ -80,6 +80,7 @@ let coursesArray = [
         modules: ['html', 'css', 'js', 'mysql', 'mongodb', 'react', 'angular', 'aws', 'docker', 'git', 'sass']
     }
 ];
+export {coursesArray};
 let courses = [
     {
         title: 'JavaScript Complex',
