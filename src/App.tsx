@@ -1,9 +1,19 @@
-import './App.css';
-import CoursesComponent from "./components/courses-component/CoursesComponent";
 
-function App() {
+import {useState} from "react";
+
+const App=() => {
+
+    let [counter, setCounter] = useState(0);
+    console.log('mount');
+
     return (
-        <CoursesComponent />
+        <div>
+            <h2>{counter}</h2>
+           <button onClick={() =>{setCounter(++counter);}}>increment</button>
+
+           <button onClick={()=>{setCounter(prevState =>{return --prevState;});}}>decrement</button>
+
+        </div>
     );
 }
 
