@@ -1,9 +1,12 @@
 import './App.css';
-import CoursesComponent from "./components/courses-component/CoursesComponent";
+import { Products } from "./components/products-component/Products";
 
-function App() {
+const App = () => {
+
     return (
-        <CoursesComponent />
+        <>
+            <Products/>
+        </>
     );
 }
 
