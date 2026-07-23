@@ -3,6 +3,7 @@ import type {PostModel} from "../models/PostModel.ts";
 
 const endpointTodos =import.meta.env.VITE_API_BASE_URL + '/todos'
 const endpointPosts =import.meta.env.VITE_API_BASE_URL + '/posts'
+const endpointComments =import.meta.env.VITE_API_BASE_URL + '/comments'
 
 const loadTodos= async():Promise<TodoModel[]> =>{
 
@@ -17,4 +18,11 @@ const loadPosts= async():Promise<PostModel[]> => {
 }
 
 
-export {loadTodos, loadPosts}
+const loadComments= async():Promise<CommentModel[]> => {
+
+      return await fetch(endpointComments)
+          .then(value => value.json());
+}
+
+
+export {loadTodos, loadPosts, loadComments}

@@ -1,13 +1,12 @@
 import './App.css'
-import {Posts} from "./components/posts-component/Posts.tsx";
-//import {Todos} from "./components/todos-component/Todos.tsx";
+import {Comments} from "./components/comments-component/Comments.tsx";
+
 
 const App=() => {
 
     return (
         <>
-           {/*<Todos/>*/}
-        <Posts/>
+<Comments/>
         </>
     );
 }
