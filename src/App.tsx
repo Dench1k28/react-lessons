@@ -1,11 +1,11 @@
-
-import UsersComponent from "./components/users-component/UsersComponent.tsx";
+import './App.css'
+import {Todos} from "./components/todos-component/Todos.tsx";
 
 const App=() => {
 
     return (
         <div>
-            <UsersComponent/>
+           <Todos/>
         </div>
     );
 }
