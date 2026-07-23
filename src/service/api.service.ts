@@ -1,31 +1,14 @@
-import type {TodoModel} from "../models/TodoModel.ts";
-import type {PostModel} from "../models/PostModel.ts";
-import type {CommentModel} from "../models/CommentModel.ts";
-import type {PostResponseDummyjson} from "../models/PostResponseDummyjson.ts";
+import type { ProductModel } from "../models/ProductModel";
+import type { ProductResponseDummyjson } from "../models/ProductResponseDummyjson";
 
-const endpointTodos =import.meta.env.VITE_API_BASE_URL + '/todos'
-const endpointPosts =import.meta.env.VITE_API_BASE_URL + '/posts'
-const endpointComments =import.meta.env.VITE_API_BASE_URL + '/comments'
+const endpointProducts = import.meta.env.VITE_API_BASE_URL + "/products";
 
-const loadTodos= async():Promise<TodoModel[]> =>{
+const loadProducts = async (): Promise<ProductModel[]> => {
 
-      return await fetch(endpointTodos)
-        .then(value => value.json());
-
-}
-const loadPosts= async():Promise<PostModel[]> => {
-
-      const response:PostResponseDummyjson = await fetch(endpointPosts)
+      const response: ProductResponseDummyjson = await fetch(endpointProducts)
           .then(value => value.json());
-      return response.posts;
+
+      return response.products;
 }
 
-
-const loadComments= async():Promise<CommentModel[]> => {
-
-      return await fetch(endpointComments)
-          .then(value => value.json());
-}
-
-
-export {loadTodos, loadPosts, loadComments}
+export { loadProducts };

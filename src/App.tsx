@@ -1,16 +1,14 @@
-import './App.css'
-import {Comments} from "./components/comments-component/Comments.tsx";
+import './App.css';
+import { Products } from "./components/products-component/Products";
 
-
-const App=() => {
+const App = () => {
 
     return (
         <>
-<Comments/>
+            <Products/>
         </>
     );
 }
-
 
 export default App;
 
