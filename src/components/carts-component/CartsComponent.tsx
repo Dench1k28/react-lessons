@@ -3,6 +3,7 @@ import {useEffect, useState} from "react";
 import type {ICart} from "../../models/ICart.ts";
 import type {ICartResponseModel} from "../../models/ICartResponseModel.ts";
 import {cartService} from "../../services/api.service.ts";
+import {CartComponent} from "../cart-component/CartComponent.tsx";
 
 export const CartsComponent = ()=> {
 
@@ -18,13 +19,16 @@ export const CartsComponent = ()=> {
 
 
     }, [id]);
-    return(
-
-    <div>{
-        carts.map((cart: ICart) =>(<div key={cart.id}>
-        {cart.total}
-    </div>))
-
-    }</div>
+    return (
+        <div>
+            {
+                carts.map(cart => (
+                    <CartComponent
+                        key={cart.id}
+                        cart={cart}
+                    />
+                ))
+            }
+        </div>
     );
 };

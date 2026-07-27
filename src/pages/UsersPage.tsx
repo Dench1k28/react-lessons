@@ -1,13 +1,20 @@
-import {UsersComponent} from "../components/users-component/UsersComponent.tsx";
-import {Outlet} from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
+import { UsersComponent } from "../components/users-component/UsersComponent";
 
-export const UsersPage =() =>{
+export const UsersPage = () => {
+
+    const location = useLocation();
+
     return (
         <div>
-            <hr>
-                <Outlet/>
-            </hr>
-            <UsersComponent/>
+
+            {
+                location.pathname === "/users"
+                    ? <UsersComponent/>
+                    : <Outlet/>
+            }
+
         </div>
-    )
-}
+    );
+
+};
