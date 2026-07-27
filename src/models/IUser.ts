@@ -72,8 +72,8 @@ export interface IUser {
     address: Address;
     macAddress: string;
     university: string;
-    bank: string;
-    company: string;
+    bank: Bank;
+    company: Company;
     ein: string;
     ssn: string;
     userAgent: string;

@@ -14,7 +14,7 @@ export const CartComponent: FC<Props> = ({ cart }) => {
 
             <p>Total: {cart.total}$</p>
 
-            <p>Discount Total: {cart.discountTotal}$</p>
+            <p>Discount Total: {cart.discountedTotal}$</p>
 
             <p>Total Products: {cart.totalProducts}</p>
 
