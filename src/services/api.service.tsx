@@ -1,18 +1,18 @@
 import axios from "axios";
-import type {ICar} from "../models/ICar.ts";
+import type { ICar } from "../models/ICar";
 
-const axiosInstance = axios.create( {
-    baseURL: "http://185.69.152.209/carsAPI/v1",
-    headers: {"Content-Type": 'application/json'},
+const axiosInstance = axios.create({
+    baseURL: "http://bigbird.space/carsAPI/v1",
+    headers: {
+        "Content-Type": "application/json"
+    }
 });
 
-export const getCars =async () :Promise<ICar[]> => {
-    const axiosResponse = await axiosInstance.get<ICar[]>("/cars");
-    console.log(axiosResponse);
-    const cars = axiosResponse.data;
-    console.log(cars);
-    return cars;
-}
-export const addCar = async (car: ICar) => {
+export const getCars = async (): Promise<ICar[]> => {
+    const response = await axiosInstance.get<ICar[]>("/cars");
+    return response.data;
+};
+
+export const addCar = async (car: ICar): Promise<void> => {
     await axiosInstance.post("/cars", car);
-}
+};
