@@ -6,31 +6,33 @@ import {joiResolver} from "@hookform/resolvers/joi";
 
 export const CreateCarPage = () =>{
 
-   const {register, handleSubmit, formState:{ errors }} = useForm<ICar>({mode:"all",
-   resolver: joiResolver(carValidator)});
+    const {register, handleSubmit, reset, formState: { errors }} = useForm<ICar>({
+        mode: "all",
+        resolver: joiResolver(carValidator)
+    });
 
-   const createHandler = (data:ICar) =>{
-       addCar(data);
-
-   }
+    const createHandler = async (data: ICar) => {
+        await addCar(data);
+        reset();
+    }
 
    return(
         <>
             <form onSubmit={handleSubmit(createHandler)}>
 
                <div>
-                   <input type="text" {...register('brand')}/>
+                   <input type="text" placeholder="Brand"{...register("brand")}/>
                    <div>{errors.brand?.message}</div>
                </div>
                 <div>
-                    <input type="number" {...register('price')}/>
+                    <input type="number" placeholder="Price"{...register("price", { valueAsNumber: true })}/>
                     <div>{errors.price?.message}</div>
                 </div>
                 <div>
-                    <input type="number" {...register('year')}/>
+                    <input type="number" placeholder="Year"{...register("year", { valueAsNumber: true })}/>
                     <div>{errors.year?.message}</div>
                 </div>
-                <button>save car</button>
+                <button type="submit">Save Car</button>
 
             </form>
 

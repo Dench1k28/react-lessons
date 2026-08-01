@@ -11,13 +11,27 @@ export const CarsPage = () =>{
        })
     },[])
 
-    return(
+    return (
         <>
-            {cars.map((car)=>(
-                <div key={car.id}>
-                    {car.id} - {car.brand}
+            {cars.map((car) => (
+                <div
+                    key={car.id}
+                    style={{
+                        border: "1px solid gray",
+                        padding: "10px",
+                        marginBottom: "10px",
+                        background: "white"
+                    }}
+                >
+                    <h3>{car.brand}</h3>
+
+                    <p>ID: {car.id}</p>
+
+                    <p>Price: {car.price}$</p>
+
+                    <p>Year: {car.year}</p>
                 </div>
             ))}
         </>
-    )
+    );
 }
