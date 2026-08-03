@@ -44,3 +44,6 @@ interface IMeta{
     barcode: string;
     qrCode: string;
 }
+
+export class IProduct {
+}
