@@ -1,15 +1,16 @@
 
-import './App.css'
+// Підключаємо стилі
+import './App.css';
 
+// Головний компонент
 function App() {
 
-
+  // Повертаємо розмітку
   return (
-    <>
-    </>
-
+      <>
+      </>
   );
 }
 
-
-export default App
+// Експортуємо компонент
+export default App;

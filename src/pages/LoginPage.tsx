@@ -1,16 +1,26 @@
-import {useEffect} from "react";
-import {login} from "../services/api.service.ts";
+// Імпортуємо хук useEffect
+import { useEffect } from "react";
 
-export const LoginPage = ()=> {
-    useEffect(()=>{
-       login({
-           username:'emilys',
-           password: 'emilyspass',
-           expiresInMins: 1
-       });
-    },[])
+// Імпортуємо функцію входу
+import { login } from "../services/api.service.ts";
 
-    return(
+// Компонент сторінки входу
+export const LoginPage = () => {
+
+    // Виконується один раз після відкриття сторінки
+    useEffect(() => {
+
+        // Виконуємо вхід
+        login({
+            username: 'emilys',
+            password: 'emilyspass',
+            expiresInMins: 1
+        });
+
+    }, []);
+
+    // Повертаємо розмітку
+    return (
         <>
             Login page
         </>
