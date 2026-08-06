@@ -1,15 +1,11 @@
-import {useContext} from "react";
-import {MyContext} from "../context/MyContext.tsx";
+import { RightBranchB } from "./RightBranchB.tsx";
 
 export const RightBranchA = () => {
+    return (
+        <div>
+            Right Branch A
 
-    const {counterValue, increment} = useContext(MyContext);
-    return(
-        <div>Right Branch A
-
-        <button onClick={()=>{
-            increment(counterValue);
-        }}>click me to increment counter in LBA</button>
+            <RightBranchB/>
 
         </div>
     );

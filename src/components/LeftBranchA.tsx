@@ -1,13 +1,11 @@
-import {useContext} from "react";
-import {MyContext} from "../context/MyContext.tsx";
+import { LeftBranchB } from "./LeftBranchB.tsx";
 
 export const LeftBranchA = () => {
+    return (
+        <div>
+            Left Branch A
 
-    const {counterValue} = useContext(MyContext);
-    return(
-        <div>Left Branch A
-
-            <p>current counter value is ={counterValue}</p>
+            <LeftBranchB/>
 
         </div>
     );

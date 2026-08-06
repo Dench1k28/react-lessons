@@ -1,10 +1,11 @@
-import {RightBranchA} from "./RightBranchA.tsx";
+import { RightBranchA } from "./RightBranchA.tsx";
 
 export const RightBranch = () => {
-    return(
-        <div>RightBranch
-            <RightBranchA/>
+    return (
+        <div>
+            Right Branch
 
+            <RightBranchA/>
 
         </div>
     );
