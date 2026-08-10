@@ -1,9 +1,10 @@
-import {createBrowserRouter} from "react-router";
+import { createBrowserRouter } from "react-router";
+
+import { UsersPage } from "../pages/UsersPage.tsx";
+import { PostsPage } from "../pages/PostsPage.tsx";
+import { CommentsPage } from "../pages/CommentsPage.tsx";
+import { ComplexPage } from "../pages/ComplexPage.tsx";
 import App from "../App.tsx";
-import {UsersPage} from "../pages/UsersPage.tsx";
-import {PostsPage} from "../pages/PostsPage.tsx";
-import {CommentsPage} from "../pages/CommentsPage.tsx";
-import {ComplexPage} from "../pages/ComplexPage.tsx";
 
 export const routes = createBrowserRouter([
     {

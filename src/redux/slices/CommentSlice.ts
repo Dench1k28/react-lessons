@@ -1,5 +1,8 @@
 import type {IComment} from "../../models/IComment.ts";
-import {createSlice} from "@reduxjs/toolkit";
+import {createAsyncThunk, createSlice, type PayloadAction} from "@reduxjs/toolkit";
+import {getAll} from "../../services/api.service.ts";
+import {userSlice} from "./UserSlice.ts";
+
 
 type CommentSliceType ={
     comments: IComment[]
@@ -7,9 +10,19 @@ type CommentSliceType ={
 
 
 const initCommentSliceState: CommentSliceType ={comments: []}
+const loadComments = createAsyncThunk("loadComments", async (_, thunkAPI)=> {
+    const comments = await getAll<IComment[]>('/comments');
+    console.log(comments);
+    return thunkAPI.fulfillWithValue(comments);
+});
+
 export const commentSlice = createSlice({
     name: 'commentSlice',
     initialState: initCommentSliceState,
     reducers: {},
-    extraReducers: builder => builder,
+    extraReducers: builder => builder.addCase(loadComments.fulfilled, (state, action:PayloadAction<IComment[]>) =>{
+        state.comments = action.payload
+        state.comments = action.payload;
+    }),
 });
+export const commentActions = {...userSlice.actions, loadComments};

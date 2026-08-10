@@ -1,10 +1,12 @@
 
 import './App.css'
+import {Outlet} from "react-router";
 
-function App() {
+const App = ()=> {
 
   return (
       <>
+          <Outlet/>
       </>
   )
 

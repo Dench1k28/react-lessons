@@ -1,5 +1,5 @@
 import type {IUser} from "../../models/IUser.ts";
-import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
+import {createAsyncThunk, createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import {getAll} from "../../services/api.service.ts";
 
 type UserSliceType ={
@@ -11,16 +11,18 @@ type UserSliceType ={
 const initUserSliceState: UserSliceType ={ users:[]}
 
 const loadUsers = createAsyncThunk("loadUsers", async (_, thunkAPI)=> {
-    const users = await getAll<IUser[]>('/uses');
+    const users = await getAll<IUser[]>('/users');
+    console.log(users);
     return thunkAPI.fulfillWithValue(users);
 });
 export const userSlice = createSlice({
     name: 'userSlice',
     initialState: initUserSliceState,
     reducers: {},
-    extraReducers: builder => builder.addCase(loadUsers.fulfilled (state, action:PayloadAction<IUser[],string>)=>{
+    extraReducers: builder => builder.addCase(loadUsers.fulfilled, (state, action:PayloadAction<IUser[]>) =>{
+        state.users = action.payload
     state.users = action.payload;
-}),
+    }),
 
 });
 
