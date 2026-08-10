@@ -1,29 +1,56 @@
-import {useDispatch} from "react-redux";
-import {useAppSelector} from "../redux/store.ts";
-import {useEffect} from "react";
-import {userActions} from "../redux/slices/UserSlice.ts";
-import {postAction} from "../redux/slices/PostSlice.ts";
-import {commentActions} from "../redux/slices/CommentSlice.ts";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../redux/store.ts";
+import { userActions } from "../redux/slices/UserSlice.ts";
+import { postAction } from "../redux/slices/PostSlice.ts";
+import { commentActions } from "../redux/slices/CommentSlice.ts";
+import { ComplexComponent } from "../components/complex-component/ComplexComponent.tsx";
 
-export const ComplexPage = ()=> {
+// Компонент комплексної сторінки
+export const ComplexPage = () => {
 
-    const dispatch = useDispatch();
-    const {commentStoreSlice:{comments},useStoreSlice:{users},postStoreSlice:{posts}} = useAppSelector(state => state);
+    // Отримуємо dispatch
+    const dispatch = useAppDispatch();
 
+    // Отримуємо користувачів зі store
+    const users = useAppSelector((state) => state.userStoreSlice.users);
 
-    useEffect(()=>{
-        if(!users.length){
+    // Отримуємо пости зі store
+    const posts = useAppSelector((state) => state.postStoreSlice.posts);
+
+    // Отримуємо коментарі зі store
+    const comments = useAppSelector((state) => state.commentStoreSlice.comments);
+
+    // Перевіряємо наявність даних
+    useEffect(() => {
+
+        // Якщо користувачів немає - завантажуємо
+        if (!users.length) {
             dispatch(userActions.loadUsers());
         }
-        if(!posts.length){
+
+        // Якщо постів немає - завантажуємо
+        if (!posts.length) {
             dispatch(postAction.loadPosts());
         }
-        if(!comments.length){
+
+        // Якщо коментарів немає - завантажуємо
+        if (!comments.length) {
             dispatch(commentActions.loadComments());
         }
 
-    })
+    }, []);
+
+    // Виводимо комплексні дані
     return (
-        <></>
-    )
-}
+        <div>
+            {users.map((user) => (
+                <ComplexComponent
+                    key={user.id}
+                    user={user}
+                    posts={posts}
+                    comments={comments}
+                />
+            ))}
+        </div>
+    );
+};

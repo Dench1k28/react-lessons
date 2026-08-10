@@ -1,19 +1,35 @@
-import {useEffect} from "react";
-import {useAppDispatch, useAppSelector} from "../redux/store.ts";
-import {commentActions} from "../redux/slices/CommentSlice.ts";
-import type {IComment} from "../models/IComment.ts";
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "../redux/store.ts";
+import { commentActions } from "../redux/slices/CommentSlice.ts";
+import type { IComment } from "../models/IComment.ts";
+import { CommentComponent } from "../components/comment-component/CommentComponent.tsx";
 
+// Компонент сторінки коментарів
+export const CommentsPage = () => {
 
-export const CommentsPage  = () => {
+    // Отримуємо dispatch
     const dispatch = useAppDispatch();
-    const comments = useAppSelector((state) => state.commentStoreSlice.comments);
-    useEffect(()=>{
-        dispatch(commentActions.loadComments());
-    },[])
 
-    return(
+    // Отримуємо коментарі зі store
+    const comments = useAppSelector((state) => state.commentStoreSlice.comments);
+
+    // Виконується після відкриття сторінки
+    useEffect(() => {
+
+        // Завантажуємо коментарі
+        dispatch(commentActions.loadComments());
+
+    }, []);
+
+    // Виводимо коментарі
+    return (
         <>
-            {comments.map((comment:IComment) => (<div key={comment.id}>{comment.name}</div>))}
+            {comments.map((comment: IComment) => (
+                <CommentComponent
+                    key={comment.id}
+                    comment={comment}
+                />
+            ))}
         </>
-    )
-}
+    );
+};

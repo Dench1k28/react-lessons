@@ -1,29 +1,50 @@
-import type {IUser} from "../../models/IUser.ts";
-import {createAsyncThunk, createSlice, type PayloadAction} from "@reduxjs/toolkit";
-import {getAll} from "../../services/api.service.ts";
+import type { IUser } from "../../models/IUser.ts";
+import { createAsyncThunk, createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { getAll } from "../../services/api.service.ts";
 
-type UserSliceType ={
-    users: IUser[]
-}
+// Тип стану користувачів
+type UserSliceType = {
+    users: IUser[];
+};
 
+// Початковий стан
+const initUserSliceState: UserSliceType = {
+    users: []
+};
 
+// Завантажуємо користувачів з API
+const loadUsers = createAsyncThunk(
+    "loadUsers",
+    async (_, thunkAPI) => {
 
-const initUserSliceState: UserSliceType ={ users:[]}
+        // Отримуємо користувачів
+        const users = await getAll<IUser[]>("/users");
 
-const loadUsers = createAsyncThunk("loadUsers", async (_, thunkAPI)=> {
-    const users = await getAll<IUser[]>('/users');
-    console.log(users);
-    return thunkAPI.fulfillWithValue(users);
-});
+        // Повертаємо їх у fulfilled
+        return thunkAPI.fulfillWithValue(users);
+    }
+);
+
+// Створюємо slice користувачів
 export const userSlice = createSlice({
-    name: 'userSlice',
+    name: "userSlice",
     initialState: initUserSliceState,
     reducers: {},
-    extraReducers: builder => builder.addCase(loadUsers.fulfilled, (state, action:PayloadAction<IUser[]>) =>{
-        state.users = action.payload
-    state.users = action.payload;
-    }),
 
+    // Обробляємо успішне завантаження
+    extraReducers: builder =>
+        builder.addCase(
+            loadUsers.fulfilled,
+            (state, action: PayloadAction<IUser[]>) => {
+
+                // Записуємо користувачів у store
+                state.users = action.payload;
+            }
+        )
 });
 
-export const userActions = {...userSlice.actions, loadUsers};
+// Експортуємо actions і loadUsers
+export const userActions = {
+    ...userSlice.actions,
+    loadUsers
+};

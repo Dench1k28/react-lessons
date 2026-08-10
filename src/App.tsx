@@ -1,15 +1,19 @@
+import "./App.css";
+import { Outlet } from "react-router-dom";
+import { Menu } from "./components/menu/Menu.tsx";
 
-import './App.css'
-import {Outlet} from "react-router";
+// Головний компонент
+const App = () => {
 
-const App = ()=> {
+    // Повертаємо меню та сторінку
+    return (
+        <>
+            <Menu/>
 
-  return (
-      <>
-          <Outlet/>
-      </>
-  )
+            {/* Тут відображається сторінка з router */}
+            <Outlet/>
+        </>
+    );
+};
 
-}
-
-export default App
+export default App;

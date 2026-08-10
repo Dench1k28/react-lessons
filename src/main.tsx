@@ -1,14 +1,20 @@
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import {Provider} from "react-redux";
-import {RouterProvider} from "react-router";
-import {routes} from "./routes/router.tsx";
-import {store} from "./redux/store.ts";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import { Provider } from "react-redux";
+import { RouterProvider } from "react-router-dom";
+import { routes } from "./routes/router.tsx";
+import { store } from "./redux/store.ts";
 
+// Знаходимо root і запускаємо React
+createRoot(document.getElementById("root")!).render(
 
-createRoot(document.getElementById('root')!).render(<Provider store={store}>
-    <RouterProvider router={routes}/>
+    // Підключаємо Redux store
+    <Provider store={store}>
 
-</Provider>);
+        {/* Підключаємо маршрути */}
+        <RouterProvider router={routes}/>
+
+    </Provider>
+);
 
 
